@@ -1,0 +1,14 @@
+{
+ "outDir": "player/demo",
+ "jobs": [
+  {
+   "name": "theme-speedrunner.mp3",
+   "model": "fal-ai/minimax-music/v2.6",
+   "input": {
+    "prompt": "Playful indie funk, 105 BPM, cheeky lead vocal, slap bass, handclaps, wah guitar, witty and fun",
+    "lyrics": "[Verse]\n8,619 prompts and the 4 PM glow\nhackathon bot on my mind, never letting go\nI said \"ship\" 1,402 times, yeah I know\nTyped \"waht\" for \"what\", and it still said go\n[Chorus]\nThis is my year with the machines\n512 hours chasing a thousand dreams\nThe Speedrunner, that is what they call me\nThis is my AI Wrapped, can you see\n[Verse]\n3,181 times I told it no\n41 times I said please, so\n4 PM again and the screen still bright\nOne more prompt and then goodnight\n[Chorus]\nThis is my year with the machines\n512 hours chasing a thousand dreams\nThe Speedrunner, that is what they call me\nThis is my AI Wrapped, can you see\n[Outro]\n9.5B tokens later, here we are",
+    "is_instrumental": false
+   }
+  }
+ ]
+}

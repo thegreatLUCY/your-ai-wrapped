@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+/out/
+/private/
+stats*.json
+!docs/**/stats*.json
+*.mp4
+!assets/**/*.mp4
+!docs/**/*.mp4
+.env*
+.wrangler/
+/prototypes/
+/.claude/
+/tools/jobs/songtest.json

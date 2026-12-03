@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Contact sheet</title>
+<style>body{margin:0;background:#ddd;font:12px system-ui} #g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:6px} figure{margin:0} canvas{width:100%;display:block;border-radius:6px} figcaption{padding:2px 4px}</style></head>
+<body><div id="g"></div>
+<script type="module">
+import { loadFonts } from './js/looks.js';
+import { buildStory } from './js/story.js';
+import { createRenderer } from './js/renderer.js';
+const q = new URLSearchParams(location.search);
+await loadFonts('../assets/fonts/');
+const stats = await (await fetch(`./demo/${q.get('demo') || 'night-owl'}.json`)).json();
+const story = buildStory(stats, { look: q.get('look') || undefined, tone: q.get('tone') || 'roast' });
+const big = document.createElement('canvas'); big.width = 1080; big.height = 1920;
+const R = createRenderer(big, story);
+const at = +(q.get('at') || 2.6), only = q.get('only')?.split(','), sc = +(q.get('scale') || 0.25);
+// ?at=-0.3 shows each slide 0.3 s before its end (mid-exit)
+if (only) document.getElementById('g').style.gridTemplateColumns = `repeat(${only.length},1fr)`;
+R.slides.forEach((s, k) => {
+  if (only && !only.includes(s.id)) return;
+  const t = at < 0 ? R.starts[k] + s.dur + at : Math.min(R.starts[k] + at, R.starts[k] + s.dur - 0.6);
+  R.frame(t, { fps: 30 });
+  const c = document.createElement('canvas'); c.width = 1080 * sc; c.height = 1920 * sc; c.getContext('2d').drawImage(big, 0, 0, c.width, c.height);
+  const f = document.createElement('figure'); f.append(c); const cap = document.createElement('figcaption'); cap.textContent = `${k + 1}. ${s.id}`; f.append(cap);
+  document.getElementById('g').append(f);
+});
+document.title = 'ready';
+</script></body></html>

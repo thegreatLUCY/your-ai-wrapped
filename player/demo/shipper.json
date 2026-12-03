@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "demo": true,
+ "generatedAt": "2026-12-03T10:00:00Z",
+ "range": {
+  "start": "2026-01-02",
+  "end": "2026-12-02",
+  "days": 335
+ },
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "sessions": 388,
+   "prompts": 5210,
+   "share": 0.52
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "sessions": 301,
+   "prompts": 3110,
+   "share": 0.31
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "sessions": 122,
+   "prompts": 1702,
+   "share": 0.17
+  }
+ ],
+ "totals": {
+  "sessions": 811,
+  "prompts": 10022,
+  "activeHours": 901.8,
+  "activeDays": 231,
+  "toolCalls": 154220,
+  "edits": 30110,
+  "images": 402,
+  "linesAdded": 688402,
+  "linesRemoved": 301220,
+  "costUSD": 2911.5,
+  "tokens": {
+   "input": 702000000,
+   "output": 66100000,
+   "cacheRead": 17020000000,
+   "cacheWrite": 402000000,
+   "total": 18190100000
+  },
+  "cacheReadShare": 0.936,
+  "subagents": 740,
+  "subagentTokens": 2400000000
+ },
+ "automation": {
+  "sessions": 63,
+  "tokens": 410000000,
+  "toolCalls": 9120
+ },
+ "projects": [
+  {
+   "name": "saas-starter",
+   "sessions": 201,
+   "prompts": 3301,
+   "activeHours": 288.0
+  },
+  {
+   "name": "mobile-app",
+   "sessions": 160,
+   "prompts": 2210,
+   "activeHours": 201.5
+  },
+  {
+   "name": "design-system",
+   "sessions": 120,
+   "prompts": 1520,
+   "activeHours": 140.2
+  },
+  {
+   "name": "infra",
+   "sessions": 88,
+   "prompts": 980,
+   "activeHours": 77.0
+  },
+  {
+   "name": "docs",
+   "sessions": 61,
+   "prompts": 612,
+   "activeHours": 40.4
+  }
+ ],
+ "hours": [
+  20,
+  8,
+  2,
+  0,
+  0,
+  4,
+  40,
+  210,
+  620,
+  880,
+  940,
+  910,
+  640,
+  820,
+  960,
+  990,
+  930,
+  760,
+  420,
+  260,
+  180,
+  120,
+  70,
+  40
+ ],
+ "weekdays": [
+  1880,
+  1920,
+  1902,
+  1870,
+  1650,
+  420,
+  380
+ ],
+ "daily": [],
+ "busiestDay": {
+  "date": "2026-11-17",
+  "weekday": "Tuesday",
+  "prompts": 301,
+  "sessions": 14,
+  "holiday": null
+ },
+ "latestPrompt": {
+  "time": "01:40",
+  "date": "2026-11-17"
+ },
+ "longestSession": {
+  "minutes": 401,
+  "prompts": 166,
+  "date": "2026-11-17"
+ },
+ "streak": {
+  "days": 64
+ },
+ "tools": [
+  {
+   "name": "Edit",
+   "count": 40210
+  },
+  {
+   "name": "Read",
+   "count": 38990
+  },
+  {
+   "name": "Shell",
+   "count": 30110
+  },
+  {
+   "name": "Search",
+   "count": 21002
+  },
+  {
+   "name": "Write",
+   "count": 9902
+  },
+  {
+   "name": "Sub-agent",
+   "count": 740
+  }
+ ],
+ "files": [
+  {
+   "name": "schema.ts",
+   "edits": 1802
+  },
+  {
+   "name": "page.tsx",
+   "edits": 1640
+  },
+  {
+   "name": "Button.tsx",
+   "edits": 1201
+  },
+  {
+   "name": "api.ts",
+   "edits": 980
+  },
+  {
+   "name": "CHANGELOG.md",
+   "edits": 612
+  }
+ ],
+ "models": [
+  {
+   "name": "claude-opus",
+   "share": 0.61
+  },
+  {
+   "name": "gpt-codex",
+   "share": 0.29
+  },
+  {
+   "name": "claude-sonnet",
+   "share": 0.1
+  }
+ ],
+ "words": [
+  {
+   "word": "release",
+   "count": 1502
+  },
+  {
+   "word": "migration",
+   "count": 1201
+  },
+  {
+   "word": "onboarding",
+   "count": 980
+  },
+  {
+   "word": "refactor",
+   "count": 902
+  },
+  {
+   "word": "pricing",
+   "count": 770
+  },
+  {
+   "word": "stripe",
+   "count": 602
+  },
+  {
+   "word": "launch",
+   "count": 588
+  },
+  {
+   "word": "polish",
+   "count": 540
+  },
+  {
+   "word": "darkmode",
+   "count": 301
+  },
+  {
+   "word": "invoice",
+   "count": 288
+  }
+ ],
+ "typos": [
+  {
+   "typo": "recieve",
+   "fix": "receive",
+   "count": 31
+  },
+  {
+   "typo": "seperate",
+   "fix": "separate",
+   "count": 22
+  },
+  {
+   "typo": "enviroment",
+   "fix": "environment",
+   "count": 19
+  }
+ ],
+ "openers": [
+  {
+   "word": "ship",
+   "count": 801
+  },
+  {
+   "word": "add",
+   "count": 702
+  },
+  {
+   "word": "refactor",
+   "count": 540
+  }
+ ],
+ "pushback": {
+  "no": 402,
+  "dont": 388,
+  "interrupts": 301,
+  "rejections": 120,
+  "total": 1211,
+  "perHundredPrompts": 12.1
+ },
+ "politeness": {
+  "please": 702,
+  "thanks": 540,
+  "sorry": 21
+ },
+ "caps": {
+  "prompts": 40
+ },
+ "swears": 22,
+ "prompt": {
+  "avgWords": 28.3,
+  "longestWords": 1402,
+  "oneWord": 610,
+  "topOneWord": "ship"
+ },
+ "review": {
+  "words": []
+ },
+ "meta": {
+  "agentsScanned": [
+   "claude-code",
+   "opencode",
+   "codex"
+  ],
+  "sessionsSkippedAutomated": 31,
+  "projectsExcluded": 0,
+  "notes": []
+ },
+ "_story": {
+  "tone": "flex",
+  "look": "midnight",
+  "music": "melodic-house"
+ }
+}

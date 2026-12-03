@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "demo": true,
+ "generatedAt": "2026-12-03T10:00:00Z",
+ "range": {
+  "start": "2026-06-01",
+  "end": "2026-12-01",
+  "days": 184
+ },
+ "agents": [
+  {
+   "id": "codex",
+   "name": "Codex",
+   "sessions": 402,
+   "prompts": 6120,
+   "share": 0.71
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "sessions": 151,
+   "prompts": 2499,
+   "share": 0.29
+  }
+ ],
+ "totals": {
+  "sessions": 553,
+  "prompts": 8619,
+  "activeHours": 512.3,
+  "activeDays": 151,
+  "toolCalls": 98410,
+  "edits": 14002,
+  "images": 88,
+  "linesAdded": 201330,
+  "linesRemoved": 90122,
+  "costUSD": null,
+  "tokens": {
+   "input": 610000000,
+   "output": 40100000,
+   "cacheRead": 8820000000,
+   "cacheWrite": 0,
+   "total": 9470100000
+  },
+  "cacheReadShare": 0.931,
+  "subagents": 96,
+  "subagentTokens": 410000000
+ },
+ "automation": {
+  "sessions": 63,
+  "tokens": 410000000,
+  "toolCalls": 9120
+ },
+ "projects": [
+  {
+   "name": "hackathon-bot",
+   "sessions": 120,
+   "prompts": 2602,
+   "activeHours": 140.2
+  },
+  {
+   "name": "speedcube-timer",
+   "sessions": 98,
+   "prompts": 1880,
+   "activeHours": 101
+  },
+  {
+   "name": "landing-v7",
+   "sessions": 77,
+   "prompts": 1203,
+   "activeHours": 66.4
+  },
+  {
+   "name": "cli-tools",
+   "sessions": 51,
+   "prompts": 702,
+   "activeHours": 40.9
+  }
+ ],
+ "hours": [
+  40,
+  12,
+  4,
+  1,
+  0,
+  2,
+  18,
+  90,
+  330,
+  512,
+  601,
+  640,
+  488,
+  571,
+  622,
+  690,
+  705,
+  640,
+  530,
+  410,
+  322,
+  250,
+  140,
+  90
+ ],
+ "weekdays": [
+  1460,
+  1502,
+  1488,
+  1530,
+  1401,
+  640,
+  598
+ ],
+ "daily": [],
+ "busiestDay": {
+  "date": "2026-09-13",
+  "weekday": "Sunday",
+  "prompts": 388,
+  "sessions": 21,
+  "holiday": "a Sunday"
+ },
+ "latestPrompt": {
+  "time": "02:12",
+  "date": "2026-09-14"
+ },
+ "longestSession": {
+  "minutes": 298,
+  "prompts": 402,
+  "date": "2026-09-13"
+ },
+ "streak": {
+  "days": 23
+ },
+ "tools": [
+  {
+   "name": "Shell",
+   "count": 41020
+  },
+  {
+   "name": "Patch",
+   "count": 13990
+  },
+  {
+   "name": "Read",
+   "count": 20110
+  },
+  {
+   "name": "Search",
+   "count": 9820
+  },
+  {
+   "name": "Edit",
+   "count": 6102
+  },
+  {
+   "name": "Web search",
+   "count": 610
+  }
+ ],
+ "files": [
+  {
+   "name": "main.rs",
+   "edits": 1203
+  },
+  {
+   "name": "Cargo.toml",
+   "edits": 402
+  },
+  {
+   "name": "bot.py",
+   "edits": 388
+  },
+  {
+   "name": "App.svelte",
+   "edits": 301
+  },
+  {
+   "name": "Makefile",
+   "edits": 122
+  }
+ ],
+ "models": [
+  {
+   "name": "claude-opus",
+   "share": 0.61
+  },
+  {
+   "name": "gpt-codex",
+   "share": 0.29
+  },
+  {
+   "name": "claude-sonnet",
+   "share": 0.1
+  }
+ ],
+ "words": [
+  {
+   "word": "ship",
+   "count": 1402
+  },
+  {
+   "word": "faster",
+   "count": 980
+  },
+  {
+   "word": "nope",
+   "count": 702
+  },
+  {
+   "word": "again",
+   "count": 690
+  },
+  {
+   "word": "tests",
+   "count": 601
+  },
+  {
+   "word": "rust",
+   "count": 588
+  },
+  {
+   "word": "lgtm",
+   "count": 522
+  },
+  {
+   "word": "bench",
+   "count": 402
+  },
+  {
+   "word": "deploy",
+   "count": 388
+  },
+  {
+   "word": "tiny",
+   "count": 201
+  }
+ ],
+ "typos": [
+  {
+   "typo": "waht",
+   "fix": "what",
+   "count": 71
+  },
+  {
+   "typo": "tset",
+   "fix": "test",
+   "count": 44
+  },
+  {
+   "typo": "lenght",
+   "fix": "length",
+   "count": 29
+  },
+  {
+   "typo": "retrun",
+   "fix": "return",
+   "count": 17
+  }
+ ],
+ "openers": [
+  {
+   "word": "continue",
+   "count": 1501
+  },
+  {
+   "word": "no",
+   "count": 602
+  },
+  {
+   "word": "ship",
+   "count": 388
+  }
+ ],
+ "pushback": {
+  "no": 1488,
+  "dont": 802,
+  "interrupts": 701,
+  "rejections": 190,
+  "total": 3181,
+  "perHundredPrompts": 36.9
+ },
+ "politeness": {
+  "please": 41,
+  "thanks": 12,
+  "sorry": 0
+ },
+ "caps": {
+  "prompts": 402
+ },
+ "swears": 510,
+ "prompt": {
+  "avgWords": 6.1,
+  "longestWords": 211,
+  "oneWord": 2410,
+  "topOneWord": "continue"
+ },
+ "review": {
+  "words": []
+ },
+ "meta": {
+  "agentsScanned": [
+   "codex",
+   "claude-code"
+  ],
+  "sessionsSkippedAutomated": 12,
+  "projectsExcluded": 0,
+  "notes": []
+ },
+ "_story": {
+  "tone": "roast",
+  "theme": "./demo/theme-speedrunner.mp3",
+  "songMood": "cheeky-funk",
+  "themeAlign": {
+   "first": 1.52,
+   "lastChorus": 59.58,
+   "outro": 77.26,
+   "end": 79.64
+  }
+ }
+}

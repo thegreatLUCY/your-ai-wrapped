@@ -1,0 +1,36 @@
+{
+  "name": "your-ai-wrapped",
+  "version": "0.1.0",
+  "description": "A Spotify-Wrapped-style recap of your AI coding agent year (Claude Code, Codex, OpenCode). Runs 100% locally.",
+  "type": "module",
+  "bin": {
+    "your-ai-wrapped": "collector/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "license": "MIT",
+  "author": "thegreatLUCY",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thegreatLUCY/your-ai-wrapped.git"
+  },
+  "keywords": [
+    "wrapped",
+    "claude-code",
+    "codex",
+    "opencode",
+    "ai",
+    "agents",
+    "year-in-review"
+  ],
+  "files": [
+    "collector",
+    "player",
+    "assets",
+    "SKILL.md",
+    "AGENTS.md",
+    "LICENSE",
+    "docs/collector-spec.md"
+  ]
+}

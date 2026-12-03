@@ -1,0 +1,303 @@
+{
+ "version": 1,
+ "demo": true,
+ "generatedAt": "2026-12-03T10:00:00Z",
+ "range": {
+  "start": "2026-11-02",
+  "end": "2026-12-02",
+  "days": 31
+ },
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "sessions": 96,
+   "prompts": 1384,
+   "share": 1
+  }
+ ],
+ "totals": {
+  "sessions": 96,
+  "prompts": 1384,
+  "activeHours": 141.6,
+  "activeDays": 27,
+  "toolCalls": 21950,
+  "edits": 3120,
+  "images": 64,
+  "linesAdded": 48210,
+  "linesRemoved": 19007,
+  "costUSD": 612.4,
+  "tokens": {
+   "input": 41000000,
+   "output": 9800000,
+   "cacheRead": 2310000000,
+   "cacheWrite": 88000000,
+   "total": 2448800000
+  },
+  "cacheReadShare": 0.943,
+  "subagents": 212,
+  "subagentTokens": 520000000
+ },
+ "automation": {
+  "sessions": 4,
+  "tokens": 12000000,
+  "toolCalls": 220
+ },
+ "projects": [
+  {
+   "name": "recipe-box",
+   "sessions": 41,
+   "prompts": 602,
+   "activeHours": 61.3
+  },
+  {
+   "name": "portfolio",
+   "sessions": 22,
+   "prompts": 318,
+   "activeHours": 30.2
+  },
+  {
+   "name": "budget-bot",
+   "sessions": 19,
+   "prompts": 276,
+   "activeHours": 28.8
+  },
+  {
+   "name": "blog",
+   "sessions": 14,
+   "prompts": 188,
+   "activeHours": 21.3
+  }
+ ],
+ "hours": [
+  0,
+  0,
+  0,
+  0,
+  2,
+  31,
+  118,
+  176,
+  160,
+  141,
+  133,
+  104,
+  61,
+  88,
+  97,
+  84,
+  70,
+  51,
+  27,
+  18,
+  12,
+  7,
+  4,
+  0
+ ],
+ "weekdays": [
+  261,
+  288,
+  274,
+  252,
+  201,
+  63,
+  45
+ ],
+ "daily": [],
+ "busiestDay": {
+  "date": "2026-11-26",
+  "weekday": "Thursday",
+  "prompts": 97,
+  "sessions": 6,
+  "holiday": "Thanksgiving"
+ },
+ "latestPrompt": {
+  "time": "23:14",
+  "date": "2026-11-18"
+ },
+ "longestSession": {
+  "minutes": 214,
+  "prompts": 58,
+  "date": "2026-11-26"
+ },
+ "streak": {
+  "days": 19
+ },
+ "tools": [
+  {
+   "name": "Read",
+   "count": 7311
+  },
+  {
+   "name": "Edit",
+   "count": 4120
+  },
+  {
+   "name": "Bash",
+   "count": 3982
+  },
+  {
+   "name": "Grep",
+   "count": 2771
+  },
+  {
+   "name": "Write",
+   "count": 640
+  },
+  {
+   "name": "WebSearch",
+   "count": 201
+  }
+ ],
+ "files": [
+  {
+   "name": "page.tsx",
+   "edits": 233
+  },
+  {
+   "name": "recipes.ts",
+   "edits": 141
+  },
+  {
+   "name": "layout.tsx",
+   "edits": 120
+  },
+  {
+   "name": "tailwind.config.ts",
+   "edits": 76
+  },
+  {
+   "name": "README.md",
+   "edits": 51
+  }
+ ],
+ "models": [
+  {
+   "name": "claude-opus",
+   "share": 0.72
+  },
+  {
+   "name": "claude-sonnet",
+   "share": 0.28
+  }
+ ],
+ "words": [
+  {
+   "word": "recipe",
+   "count": 402
+  },
+  {
+   "word": "lovely",
+   "count": 166
+  },
+  {
+   "word": "cleaner",
+   "count": 151
+  },
+  {
+   "word": "spacing",
+   "count": 140
+  },
+  {
+   "word": "tests",
+   "count": 133
+  },
+  {
+   "word": "perfect",
+   "count": 121
+  },
+  {
+   "word": "dark",
+   "count": 98
+  },
+  {
+   "word": "mode",
+   "count": 97
+  },
+  {
+   "word": "gentle",
+   "count": 61
+  },
+  {
+   "word": "colour",
+   "count": 57
+  },
+  {
+   "word": "tiny",
+   "count": 52
+  },
+  {
+   "word": "cosy",
+   "count": 33
+  }
+ ],
+ "typos": [
+  {
+   "typo": "seperate",
+   "fix": "separate",
+   "count": 14
+  },
+  {
+   "typo": "definately",
+   "fix": "definitely",
+   "count": 9
+  },
+  {
+   "typo": "adress",
+   "fix": "address",
+   "count": 6
+  }
+ ],
+ "openers": [
+  {
+   "word": "could",
+   "count": 288
+  },
+  {
+   "word": "let's",
+   "count": 201
+  },
+  {
+   "word": "great",
+   "count": 140
+  }
+ ],
+ "pushback": {
+  "no": 38,
+  "dont": 41,
+  "interrupts": 22,
+  "rejections": 9,
+  "total": 110,
+  "perHundredPrompts": 7.9
+ },
+ "politeness": {
+  "please": 611,
+  "thanks": 498,
+  "sorry": 37
+ },
+ "caps": {
+  "prompts": 2
+ },
+ "swears": 0,
+ "prompt": {
+  "avgWords": 41.7,
+  "longestWords": 812,
+  "oneWord": 58,
+  "topOneWord": "thanks"
+ },
+ "review": {
+  "words": []
+ },
+ "meta": {
+  "agentsScanned": [
+   "claude-code"
+  ],
+  "sessionsSkippedAutomated": 4,
+  "projectsExcluded": 0,
+  "notes": []
+ },
+ "_story": {
+  "tone": "wholesome"
+ }
+}

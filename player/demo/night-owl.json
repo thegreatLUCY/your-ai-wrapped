@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "demo": true,
+ "generatedAt": "2026-12-03T10:00:00Z",
+ "range": {
+  "start": "2026-01-06",
+  "end": "2026-12-02",
+  "days": 331
+ },
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "sessions": 612,
+   "prompts": 8410,
+   "share": 0.674
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "sessions": 288,
+   "prompts": 3622,
+   "share": 0.29
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "sessions": 41,
+   "prompts": 448,
+   "share": 0.036
+  }
+ ],
+ "totals": {
+  "sessions": 941,
+  "prompts": 12480,
+  "activeHours": 1186.4,
+  "activeDays": 248,
+  "toolCalls": 186340,
+  "edits": 22816,
+  "images": 731,
+  "linesAdded": 412880,
+  "linesRemoved": 167402,
+  "costUSD": 4183.27,
+  "tokens": {
+   "input": 912000000,
+   "output": 88400000,
+   "cacheRead": 21460000000,
+   "cacheWrite": 640000000,
+   "total": 23100400000
+  },
+  "cacheReadShare": 0.929,
+  "subagents": 1874,
+  "subagentTokens": 6120000000
+ },
+ "automation": {
+  "sessions": 63,
+  "tokens": 410000000,
+  "toolCalls": 9120
+ },
+ "projects": [
+  {
+   "name": "moonlight-api",
+   "sessions": 214,
+   "prompts": 3810,
+   "activeHours": 362.5
+  },
+  {
+   "name": "pixel-garden",
+   "sessions": 163,
+   "prompts": 2240,
+   "activeHours": 214
+  },
+  {
+   "name": "dotfiles",
+   "sessions": 120,
+   "prompts": 1320,
+   "activeHours": 98.1
+  },
+  {
+   "name": "tiny-synth",
+   "sessions": 88,
+   "prompts": 1105,
+   "activeHours": 120.7
+  },
+  {
+   "name": "wedding-site",
+   "sessions": 41,
+   "prompts": 612,
+   "activeHours": 51.2
+  }
+ ],
+ "hours": [
+  610,
+  488,
+  301,
+  166,
+  71,
+  22,
+  9,
+  14,
+  52,
+  140,
+  288,
+  392,
+  371,
+  402,
+  466,
+  512,
+  571,
+  640,
+  702,
+  811,
+  977,
+  1140,
+  1282,
+  1023
+ ],
+ "weekdays": [
+  1710,
+  1892,
+  2035,
+  1902,
+  1544,
+  1688,
+  1709
+ ],
+ "daily": [],
+ "busiestDay": {
+  "date": "2026-10-31",
+  "weekday": "Saturday",
+  "prompts": 214,
+  "sessions": 9,
+  "holiday": "Halloween"
+ },
+ "latestPrompt": {
+  "time": "04:51",
+  "date": "2026-03-14"
+ },
+ "longestSession": {
+  "minutes": 553,
+  "prompts": 187,
+  "date": "2026-07-19"
+ },
+ "streak": {
+  "days": 41
+ },
+ "tools": [
+  {
+   "name": "Bash",
+   "count": 61204
+  },
+  {
+   "name": "Read",
+   "count": 48892
+  },
+  {
+   "name": "Edit",
+   "count": 19873
+  },
+  {
+   "name": "Grep",
+   "count": 17021
+  },
+  {
+   "name": "apply_patch",
+   "count": 8890
+  },
+  {
+   "name": "Write",
+   "count": 2943
+  }
+ ],
+ "files": [
+  {
+   "name": "index.tsx",
+   "edits": 1421
+  },
+  {
+   "name": "schema.prisma",
+   "edits": 886
+  },
+  {
+   "name": "README.md",
+   "edits": 702
+  },
+  {
+   "name": "globals.css",
+   "edits": 655
+  },
+  {
+   "name": "routes.ts",
+   "edits": 531
+  }
+ ],
+ "models": [
+  {
+   "name": "claude-opus",
+   "share": 0.61
+  },
+  {
+   "name": "gpt-codex",
+   "share": 0.29
+  },
+  {
+   "name": "claude-sonnet",
+   "share": 0.1
+  }
+ ],
+ "words": [
+  {
+   "word": "component",
+   "count": 1840
+  },
+  {
+   "word": "button",
+   "count": 1502
+  },
+  {
+   "word": "broken",
+   "count": 1210
+  },
+  {
+   "word": "deploy",
+   "count": 1104
+  },
+  {
+   "word": "again",
+   "count": 1063
+  },
+  {
+   "word": "mobile",
+   "count": 951
+  },
+  {
+   "word": "faster",
+   "count": 872
+  },
+  {
+   "word": "weird",
+   "count": 803
+  },
+  {
+   "word": "layout",
+   "count": 790
+  },
+  {
+   "word": "actually",
+   "count": 744
+  },
+  {
+   "word": "shader",
+   "count": 610
+  },
+  {
+   "word": "vibes",
+   "count": 433
+  }
+ ],
+ "typos": [
+  {
+   "typo": "teh",
+   "fix": "the",
+   "count": 96
+  },
+  {
+   "typo": "componet",
+   "fix": "component",
+   "count": 61
+  },
+  {
+   "typo": "recieve",
+   "fix": "receive",
+   "count": 38
+  },
+  {
+   "typo": "fucntion",
+   "fix": "function",
+   "count": 33
+  },
+  {
+   "typo": "becuase",
+   "fix": "because",
+   "count": 27
+  }
+ ],
+ "openers": [
+  {
+   "word": "fix",
+   "count": 1320
+  },
+  {
+   "word": "why",
+   "count": 811
+  },
+  {
+   "word": "now",
+   "count": 640
+  }
+ ],
+ "pushback": {
+  "no": 914,
+  "dont": 641,
+  "interrupts": 488,
+  "rejections": 233,
+  "total": 2276,
+  "perHundredPrompts": 18.2
+ },
+ "politeness": {
+  "please": 1162,
+  "thanks": 704,
+  "sorry": 58
+ },
+ "caps": {
+  "prompts": 287
+ },
+ "swears": 341,
+ "prompt": {
+  "avgWords": 23.4,
+  "longestWords": 1931,
+  "oneWord": 1488,
+  "topOneWord": "continue"
+ },
+ "review": {
+  "words": []
+ },
+ "meta": {
+  "agentsScanned": [
+   "claude-code",
+   "codex",
+   "opencode"
+  ],
+  "sessionsSkippedAutomated": 63,
+  "projectsExcluded": 0,
+  "notes": []
+ },
+ "_story": {
+  "tone": "roast",
+  "theme": "./demo/theme-night-owl.mp3",
+  "songMood": "night-drive",
+  "themeAlign": {
+   "first": 21.2,
+   "lastChorus": 84.9,
+   "outro": 111.32,
+   "end": 115.24
+  }
+ }
+}

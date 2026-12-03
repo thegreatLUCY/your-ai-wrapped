@@ -1,0 +1,191 @@
+{
+ "outDir": "player/demo",
+ "jobs": [
+  {
+   "name": "theme-night-owl.mp3",
+   "model": "elevenlabs/music/v2.5",
+   "input": {
+    "composition_plan": {
+     "chunks": [
+      {
+       "text": "[Intro]",
+       "duration_ms": 4800,
+       "positive_styles": [
+        "cinematic synthwave",
+        "100 bpm",
+        "dreamy lead vocal",
+        "shimmering pads",
+        "deep bass",
+        "late-night glow",
+        "great production quality",
+        "short instrumental pickup",
+        "establish the groove"
+       ],
+       "negative_styles": [
+        "vocals",
+        "long intro"
+       ]
+      },
+      {
+       "text": "[Verse]\nTwelve thousand prompts and the ten p.m. glow\nMoonlight api on my mind, never letting go\nI said component a thousand ways, yeah I know\nTyped teh for the and it still said go",
+       "duration_ms": 16320,
+       "positive_styles": [
+        "lead vocal sings every line",
+        "clear diction",
+        "vocals start on the first beat"
+       ],
+       "negative_styles": [
+        "instrumental break"
+       ]
+      },
+      {
+       "text": "[Chorus]\nThis is my year with the machines\nTwelve hundred hours chasing a thousand dreams\nThey call me the Night Owl, yeah that's me\nThis is my AI Wrapped, can you see",
+       "duration_ms": 16320,
+       "positive_styles": [
+        "big catchy chorus",
+        "full energy",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Verse]\nTwenty-three hundred times I told it no\nSaid please twelve hundred times, nice and slow\nTen p.m. again and the screen still bright\nOne more prompt and then goodnight",
+       "duration_ms": 16320,
+       "positive_styles": [
+        "lead vocal sings every line",
+        "clear diction"
+       ],
+       "negative_styles": [
+        "instrumental break"
+       ]
+      },
+      {
+       "text": "[Bridge]\nEvery bug I chased, every line I wrote\nEvery late-night fix, every little note\nNine hundred forty-one sessions and I'm in the zone\nThe machines and me, never alone",
+       "duration_ms": 16320,
+       "positive_styles": [
+        "lifted bridge",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Chorus]\nThis is my year with the machines\nTwelve hundred hours chasing a thousand dreams\nThey call me the Night Owl, yeah that's me\nThis is my AI Wrapped, can you see",
+       "duration_ms": 16320,
+       "positive_styles": [
+        "big catchy chorus",
+        "full energy",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Outro]\nTwenty-three billion tokens later, here we are",
+       "duration_ms": 6000,
+       "positive_styles": [
+        "final line then a clean ending",
+        "final chord rings out"
+       ],
+       "negative_styles": [
+        "fade in"
+       ]
+      }
+     ]
+    },
+    "output_format": "mp3_44100_128"
+   }
+  },
+  {
+   "name": "theme-speedrunner.mp3",
+   "model": "elevenlabs/music/v2.5",
+   "input": {
+    "composition_plan": {
+     "chunks": [
+      {
+       "text": "[Intro]",
+       "duration_ms": 4571,
+       "positive_styles": [
+        "playful indie funk",
+        "105 bpm",
+        "cheeky lead vocal",
+        "slap bass",
+        "handclaps",
+        "wah guitar",
+        "great production quality",
+        "short instrumental pickup",
+        "establish the groove"
+       ],
+       "negative_styles": [
+        "vocals",
+        "long intro"
+       ]
+      },
+      {
+       "text": "[Verse]\nEighty-six hundred prompts and the four p.m. glow\nHackathon bot on my mind, never letting go\nI said ship a thousand ways, yeah I know\nTyped waht for what and it still said go",
+       "duration_ms": 15771,
+       "positive_styles": [
+        "lead vocal sings every line",
+        "clear diction",
+        "vocals start on the first beat"
+       ],
+       "negative_styles": [
+        "instrumental break"
+       ]
+      },
+      {
+       "text": "[Chorus]\nThis is my year with the machines\nFive hundred twelve hours chasing a thousand dreams\nThey call me the Speedrunner, yeah that's me\nThis is my AI Wrapped, can you see",
+       "duration_ms": 15771,
+       "positive_styles": [
+        "big catchy chorus",
+        "full energy",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Verse]\nThirty-two hundred times I told it no\nSaid please forty-one times, nice and slow\nFour p.m. again and the screen still bright\nOne more prompt and then goodnight",
+       "duration_ms": 15771,
+       "positive_styles": [
+        "lead vocal sings every line",
+        "clear diction"
+       ],
+       "negative_styles": [
+        "instrumental break"
+       ]
+      },
+      {
+       "text": "[Bridge]\nEvery bug I chased, every line I wrote\nEvery late-night fix, every little note\nFive hundred fifty-three sessions and I'm in the zone\nThe machines and me, never alone",
+       "duration_ms": 15771,
+       "positive_styles": [
+        "lifted bridge",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Chorus]\nThis is my year with the machines\nFive hundred twelve hours chasing a thousand dreams\nThey call me the Speedrunner, yeah that's me\nThis is my AI Wrapped, can you see",
+       "duration_ms": 15771,
+       "positive_styles": [
+        "big catchy chorus",
+        "full energy",
+        "clear diction"
+       ],
+       "negative_styles": []
+      },
+      {
+       "text": "[Outro]\nNine billion tokens later, here we are",
+       "duration_ms": 5714,
+       "positive_styles": [
+        "final line then a clean ending",
+        "final chord rings out"
+       ],
+       "negative_styles": [
+        "fade in"
+       ]
+      }
+     ]
+    },
+    "output_format": "mp3_44100_128"
+   }
+  }
+ ]
+}

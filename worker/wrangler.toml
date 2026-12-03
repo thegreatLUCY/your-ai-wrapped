@@ -1,0 +1,27 @@
+name = "your-ai-wrapped-fal"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# No request logging of bodies happens in code; keep observability off so nothing is retained.
+[observability]
+enabled = false
+
+[vars]
+ENABLED = "true"
+BUDGET_USD = "50"
+PER_VISITOR_USD = "0.5"
+HOURLY_USD = "6"
+ALLOWED_ORIGINS = "https://thegreatlucy.github.io"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Budget"]
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never committed):
+#   FAL_KEY  - the fal API key
+#   SALT     - any random string, used to hash visitor IPs

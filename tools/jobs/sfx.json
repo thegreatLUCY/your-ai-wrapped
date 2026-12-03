@@ -1,0 +1,13 @@
+{
+  "outDir": "assets/sfx",
+  "jobs": [
+    { "name": "whoosh-soft.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Soft airy whoosh transition, smooth and premium, short, no reverb tail", "duration_seconds": 0.8, "prompt_influence": 0.6 } },
+    { "name": "whoosh-deep.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Deep cinematic swoosh with a subtle low thump at the end, premium UI transition", "duration_seconds": 1.0, "prompt_influence": 0.6 } },
+    { "name": "riser.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Short tension riser building anticipation, shimmering synth, ends abruptly", "duration_seconds": 2.0, "prompt_influence": 0.6 } },
+    { "name": "impact.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Warm sub bass impact hit with a soft sparkle, big reveal moment", "duration_seconds": 1.5, "prompt_influence": 0.6 } },
+    { "name": "tick.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Single tiny soft mechanical tick, like a premium counter or odometer click, very short and dry", "duration_seconds": 0.5, "prompt_influence": 0.7 } },
+    { "name": "pop.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Soft rounded bubble pop UI tap sound, satisfying, very short", "duration_seconds": 0.5, "prompt_influence": 0.7 } },
+    { "name": "marker.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Quick felt-tip highlighter marker swipe across paper, crisp and short", "duration_seconds": 0.6, "prompt_influence": 0.7 } },
+    { "name": "shimmer.mp3", "model": "fal-ai/elevenlabs/sound-effects/v2", "input": { "text": "Magical bright shimmer chime sparkle for a reveal, short and elegant", "duration_seconds": 1.2, "prompt_influence": 0.6 } }
+  ]
+}
