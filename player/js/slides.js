@@ -346,7 +346,11 @@ export const SLIDES = {
     K.label('Your AI personality', W / 2, 300, t, out, { align: 'center' });
     if (story.aura) drawAura(ctx, story.aura, W / 2, 760, 330, t, out, A, L);
     else drawSpirit(ctx, W / 2, 760, 300, t, out, A, L, story.seed + pz.id.length, K.pointer);
-    K.title(pz.name, M, 1240, 130, t - 1.0, out, { align: 'center', mark: false });
+    // the name stays on one line (it wrapped into the caption for long names like "The Token Whale")
+    const sc = L.display.scale || 1; let ts = 130;
+    font(ctx, ts * sc, L.display.family, L.display.weight);
+    while (ctx.measureText(pz.name).width > (W - 2 * M) * 0.97 && ts > 70) { ts -= 4; font(ctx, ts * sc, L.display.family, L.display.weight); }
+    K.title(pz.name, M, 1240, ts, t - 1.0, out, { align: 'center', mark: false });
     K.caption(`*${s.earn}.*`, 1440, t - 1.8, out);
     K.caption(s.caption, 1660, t - 2.4, out, { size: 44 });
   },

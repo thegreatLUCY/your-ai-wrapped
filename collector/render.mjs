@@ -137,7 +137,26 @@ async function waitForPlayer(cdp, sessionId, child) {
   throw new Error('The player did not start (window.__wrapped is missing)');
 }
 
-export async function renderMp4({ payload, out, fps = 30 }) {
+// Copies a Blob held in the page (window[name]) out over DevTools in small base64 chunks.
+async function readBlob(cdp, sessionId, name, size) {
+  const parts = [];
+  for (let off = 0; off < size; off += CHUNK) {
+    const end = Math.min(size, off + CHUNK);
+    const b64 = await evaluate(cdp, sessionId, `(async () => {
+      const bytes = new Uint8Array(await window.${name}.slice(${off}, ${end}).arrayBuffer());
+      let s = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(s);
+    })()`, true);
+    const buf = Buffer.from(b64, 'base64');
+    if (buf.length !== end - off) throw new Error('Short read while copying data out of the browser');
+    parts.push(buf);
+  }
+  return Buffer.concat(parts);
+}
+
+// song: null (instrumental), { make: true } (new theme song via the proxy), or { bytes, align } (reuse a saved one).
+export async function renderMp4({ payload, out, fps = 30, song = null, onSong = null }) {
   const exe = findBrowser();
   const started = Date.now();
   const server = await startServer(PACKAGE_ROOT);
@@ -178,6 +197,24 @@ export async function renderMp4({ payload, out, fps = 30 }) {
     const nav = await cdp.send('Page.navigate', { url: pageUrl }, sessionId);
     if (nav.errorText) throw new Error(`Could not open the player: ${nav.errorText}`);
     await waitForPlayer(cdp, sessionId, browser.child);
+
+    let madeSong = null;
+    if (song?.make) {
+      process.stderr.write('  Writing your theme song (sends only the lyrics; about 2 min)...\n');
+      const t0 = Date.now();
+      const r = await evaluate(cdp, sessionId, 'window.__wrapped.makeSong()', true).catch((e) => {
+        throw new Error(`Theme song failed: ${e.message}. Run again without --song for the instrumental version.`);
+      });
+      madeSong = { bytes: await readBlob(cdp, sessionId, '__songBlob', r.size), align: r.align, words: r.words ?? null };
+      if (onSong) await onSong(madeSong); // saved before the export, so a failed render never wastes a paid song
+      process.stderr.write(`  Theme song ready in ${Math.round((Date.now() - t0) / 1000)} s${r.align ? ', slides timed to the vocals' : ' (no word timings, pacing stretched to fit)'}\n`);
+    } else if (song?.bytes) {
+      await evaluate(cdp, sessionId, 'window.__songParts = []');
+      const b64 = song.bytes.toString('base64');
+      for (let i = 0; i < b64.length; i += CHUNK) await evaluate(cdp, sessionId, `window.__songParts.push(${JSON.stringify(b64.slice(i, i + CHUNK))})`);
+      await evaluate(cdp, sessionId, `window.__wrapped.useSong(window.__songParts, ${JSON.stringify(song.align ?? null)}, ${JSON.stringify(song.words ?? null)})`, true);
+      process.stderr.write('  Reusing your saved theme song\n');
+    }
 
     const exportExpr = `(async () => {
       const w = window.__wrapped;
@@ -227,7 +264,7 @@ export async function renderMp4({ payload, out, fps = 30 }) {
     } finally {
       await fh.close();
     }
-    return { out, bytes: size, browser: exe, seconds: (Date.now() - started) / 1000 };
+    return { out, bytes: size, browser: exe, seconds: (Date.now() - started) / 1000, song: madeSong };
   } catch (err) {
     if (outFile) await rm(outFile, { force: true }).catch(() => {});
     throw err;

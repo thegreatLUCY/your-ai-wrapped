@@ -31,6 +31,8 @@ automated runs, empty sessions and duplicates. That is expected.
 2. **Agents**: we found <list>. Combine them all into one wrapped (recommended), or only some?
 3. **Anything to leave out?** Project names they don't want shown (client work, secret repos).
 4. **Video or interactive?** Do they want the MP4 file directly, or to watch it in the browser first?
+5. **Theme song?** A sung theme song about their year (free, adds ~2 min; only the lyrics you write
+   are sent to a song service, never stats or chats) or instrumental music?
 
 Wait for the answer. If the user already answered these (or said they are away and gave defaults),
 don't ask again: use their answers, skip the review questions in step 3, and keep the defaults
@@ -107,7 +109,8 @@ Optional: `"personality": "<id>"` to override the detected personality. Ids: nig
 early-bird, polite, drill-sergeant, delegator, token-whale, marathoner, speedrunner, novelist,
 weekend-warrior, polyglot, shipper. Only override if the data clearly supports another one.
 
-Optional **theme song lyrics** (only used if the user clicks "Make my theme song" in the player).
+**Theme song lyrics** (write them whenever the user wants vocals: lyrics built from their real numbers
+sound far better than the template).
 You write the words; the music style is fixed and tested, so you only pick a mood:
 `"songMood": "warm-house" | "glossy-pop" | "night-drive" | "cheeky-funk" | "lofi-rap"`.
 If you skip `lyrics`, a solid built-in template is used. If you write them, they MUST pass these
@@ -159,6 +162,10 @@ Fix every problem; for each `note`, confirm the number really is maths on a stat
   and optional buttons for a theme song with vocals and an AI aura portrait).
 - Straight to video: `wrapped render --data stats.json --story story.json --out my-ai-wrapped.mp4`
   (uses their installed Chrome/Edge headlessly; 1080x1920, H.264 + AAC, ~1-2 min to render).
+  Add `--song vocals` if they want the sung theme song: it makes the song (~2 min), re-times the
+  slides to the vocals, and saves `my-ai-wrapped.song.mp3` next to the video. Re-rendering after a
+  caption fix reuses that song for free; changing the lyrics or stats makes a new one. If the song
+  service is unavailable, the command says so: re-run without `--song` for the instrumental.
 
 Then tell the user where the file is and suggest:
 "Post it with #YourAIWrapped. People will ask how - the link is on the last frame."
@@ -166,7 +173,7 @@ Then tell the user where the file is and suggest:
 ## Privacy promises (keep them)
 
 - Never read the user's prompts into your reply beyond the single words already in `stats.json`.
-- Never send `stats.json`, logs, or captions to any web service. The only optional network call is
-  the theme song / aura button in the player, which the user clicks themselves.
+- Never send `stats.json`, logs, or captions to any web service. The only optional network calls are
+  the theme song (only the lyrics, when the user chose vocals) and the aura button in the player.
 - Delete nothing. Write only `stats.json` / `story.json` / the MP4 in the current folder (your own
   log files of command output are fine).

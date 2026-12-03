@@ -7,7 +7,8 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // Default: slide lengths snapped to whole 2-beat units so every cut lands on the beat.
 // With story.themeAlign (from align.js) the slides are re-timed in three groups so the video
-// follows the theme song: title cards -> first sung line, numbers -> last chorus, reveal -> outro.
+// follows the theme song: title cards -> first sung line, numbers -> last chorus, the reveal -> the
+// chorus line that sings the personality's name, summary -> outro.
 export function timeline(story) {
   const bpm = (MUSIC[story.songMood || story.music] || { bpm: 110 }).bpm, unit = (60 / bpm) * 2;
   const pace = story.pace || 0.86;
@@ -32,19 +33,26 @@ export function timeline(story) {
         const want = tS - tT; let best = Infinity;
         for (let j = iP + 3; j <= iT; j++) { const d = Math.abs(slides.slice(j, iS).reduce((x, s) => x + s.dur, 0) - want); if (d < best) { best = d; iC = j; } }
       }
-      const bounds = [[0, iP, introV], [iP, okT ? iC : iS, okT ? tT : (tS ?? null)], [okT ? iC : iS, iS, okS ? tS : null]];
+      let bounds = [[0, iP, introV], [iP, okT ? iC : iS, okT ? tT : (tS ?? null)], [okT ? iC : iS, iS, okS ? tS : null]];
+      // Best case: the reveal appears exactly as the chorus sings the personality's name.
+      const iR = idx('personality'), tR = a.reveal != null ? v(a.reveal) : null;
+      if (okS && iR > iP + 3 && iR < iS && tR != null && tR > tT + 2 && tR < tS - 3) {
+        let jC = Math.min(iC, iR - 1), best = Infinity;
+        for (let j = iP + 3; j < iR; j++) { const d = Math.abs(slides.slice(j, iR).reduce((x, s) => x + s.dur, 0) - (tR - tT)); if (d < best) { best = d; jC = j; } }
+        bounds = [[0, iP, introV], [iP, jC, tT], [jC, iR, tR], [iR, iS, tS]];
+      }
       let t0 = 0;
       for (const [from, to, target] of bounds) {
         const seg = slides.slice(from, to), sum = seg.reduce((x, s) => x + s.dur, 0);
         if (target == null || !seg.length) { t0 += sum; continue; }
-        const k = clamp((target - t0) / sum, 0.6, 1.6);
+        const k = clamp((target - t0) / sum, 0.6, seg.length === 1 ? 2 : 1.6); // a lone reveal may hold longer
         // cumulative rounding to the beat keeps cuts musical and the group end on target
         let prev = t0, run = 0;
         seg.forEach((s, j) => { run += s.dur * k; const edge = j === seg.length - 1 ? t0 + sum * k : t0 + Math.round(run / (unit / 2)) * (unit / 2); s.dur = Math.max(2.4, edge - prev); prev += s.dur; });
         t0 = prev;
       }
       const end = v(a.end);
-      slides[iS].dur = clamp(end - t0 + 3, 4.5, 9);
+      slides[iS].dur = clamp(end - t0 + 3, 4.5, 16); // the summary holds until the last sung word
     }
   }
   const starts = []; let acc = 0; for (const s of slides) { starts.push(acc); acc += s.dur; }

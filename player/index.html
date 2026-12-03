@@ -68,7 +68,8 @@ import { buildStory } from './js/story.js';
 import { createRenderer } from './js/renderer.js';
 import { createAudio } from './js/audio.js';
 import { exportMp4, exportSupport } from './js/export.js';
-import { proxyStatus, requestSong, requestAura, SONG_MOOD } from './js/extras.js';
+import { proxyStatus, requestSong, requestAura, SONG_MOOD, makeLyrics } from './js/extras.js';
+import { alignSong } from './js/align.js';
 
 const ASSETS = window.__ASSETS || '../assets/';
 const $ = (id) => document.getElementById(id);
@@ -217,7 +218,22 @@ $('song').onclick = () => extra($('song'), 'Writing your theme song', '~2 min', 
 $('aura').onclick = () => extra($('aura'), 'Painting your aura', '~20 s', async () => { aura = await requestAura(story); story.aura = aura; const k = R.slides.findIndex((x) => x.id === 'personality'); play(R.starts[k]); });
 
 // hooks for automated rendering
-window.__wrapped = { get story() { return story; }, get renderer() { return R; }, seek: (x) => { t = x; draw(); }, exportMp4: async (o = {}) => { await loadSound(); return exportMp4({ renderer: R, audio, canvas, fps: 30, ...o }); }, audio };
+// Headless render with --song vocals: make the theme song here (same request as the button), or reuse a saved one.
+async function setSong(url, align) { themeUrl = url; themeAlign = align || null; pace = null; build(); await loadSound(); }
+async function makeSong() {
+  songMood = story.songMood || SONG_MOOD[story.look]; pace = null; build();
+  const song = await requestSong(story); await setSong(song.url, song.align);
+  window.__songBlob = await (await fetch(song.url)).blob();
+  return { size: window.__songBlob.size, align: themeAlign, words: song.words || null };
+}
+async function useSong(parts, align, words) {
+  const bytes = parts.map((b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+  songMood = story.songMood || SONG_MOOD[story.look]; build();
+  // saved word timings are re-aligned with the current code, so timing fixes apply to old songs too
+  if (words?.length) align = alignSong(makeLyrics(story), words, story.personality?.name) || align;
+  await setSong(URL.createObjectURL(new Blob(bytes, { type: 'audio/mpeg' })), align);
+}
+window.__wrapped = { get story() { return story; }, get renderer() { return R; }, seek: (x) => { t = x; draw(); }, exportMp4: async (o = {}) => { await loadSound(); return exportMp4({ renderer: R, audio, canvas, fps: 30, ...o }); }, audio, makeSong, useSong, get total() { return R.total; } };
 </script>
 </body>
 </html>

@@ -17,9 +17,14 @@ const NUMBER_WORDS = new Set('zero one two three four five six seven eight nine 
 const norm = (w) => String(w).toLowerCase().replace(/[^a-z]/g, '');
 const tokens = (line) => line.split(/[\s-]+/).map(norm).filter((t) => t && !NUMBER_WORDS.has(t));
 
+// Ad-libs the song model adds ("ooh ooh", "yeah") are not lyrics: drop them before matching.
+const FILLER = /^(o+h*|a+h+|u+h+|m+|h?m+|la+|na+|da+|yeah|yea|ye|hey|woo+|whoa|wo+)$/;
+
 // words: [[text, start, end], ...] from speech-to-text. Returns song-time anchors in seconds.
-export function alignSong(lyrics, words) {
-  if (!words?.length) return null;
+// name: the personality name ("Token Whale"); the last-chorus line that sings it becomes `reveal`.
+export function alignSong(lyrics, words, name = '') {
+  words = (words || []).filter((w) => !FILLER.test(norm(w[0])));
+  if (!words.length) return null;
   const T = words.map((w) => norm(w[0]));
   const lines = [];
   parseSections(lyrics).forEach((s, si) => s.lines.forEach((text, li) => lines.push({ si, li, tag: s.tag, text, n: text.split(/\s+/).length })));
@@ -45,7 +50,15 @@ export function alignSong(lyrics, words) {
   const chorusIdx = lines.filter((l) => l.tag === 'Chorus' && l.li === 0).map((l) => l.si);
   const lastChorus = chorusIdx.length ? secStart(chorusIdx.at(-1)) : null;
   const outro = nSec > 1 ? secStart(nSec - 1) : null;
-  return { first: words[0][1], lastChorus, outro, end: words.at(-1)[2] };
+  // The personality reveal lands on the last-chorus line that sings the personality's name.
+  let reveal = null;
+  const key = tokens(String(name).replace(/^the\s+/i, ''));
+  if (key.length && chorusIdx.length) {
+    const l = lines.find((x) => x.si === chorusIdx.at(-1) && key.every((k) => tokens(x.text).includes(k)));
+    if (l) reveal = at(find(l));
+  }
+  const first = lines.length ? at(find(lines[0])) : words[0][1]; // falls back to the first real word
+  return { first, lastChorus, reveal, outro, end: words.at(-1)[2] };
 }
 
 // How much a group of slides may stretch or squeeze before it looks wrong.

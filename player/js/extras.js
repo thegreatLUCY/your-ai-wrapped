@@ -31,7 +31,7 @@ export async function requestSong(story) {
   // "word|startCs|endCs;..." -> [[word, start, end], ...]
   let words = null;
   try { words = decodeURIComponent(r.headers.get('X-Song-Words') || '').split(';').filter(Boolean).map((x) => { const [w, s, e] = x.split('|'); return [w, s / 100, e / 100]; }); } catch {}
-  return { url: URL.createObjectURL(await r.blob()), align: words?.length ? alignSong(lyrics, words) : null };
+  return { url: URL.createObjectURL(await r.blob()), words, align: words?.length ? alignSong(lyrics, words, story.personality?.name) : null };
 }
 export async function requestAura(story) {
   const blob = await (await post('/aura', { persona: story.personality.id, look: story.look })).blob();

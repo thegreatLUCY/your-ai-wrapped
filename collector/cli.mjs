@@ -21,7 +21,7 @@ const ADAPTER_IDS = ['claude-code', 'codex', 'opencode'];
 const KNOWN_NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', opencode: 'OpenCode' };
 const VALUE_FLAGS = new Set([
   'agents', 'exclude', 'since', 'allow', 'out',
-  'data', 'story', 'tone', 'look', 'music', 'fps', 'persona', 'render',
+  'data', 'story', 'tone', 'look', 'music', 'fps', 'persona', 'render', 'song',
 ]);
 
 const USAGE = `your-ai-wrapped: build a stats.json recap from local AI-agent logs
@@ -56,6 +56,8 @@ Options for open and render:
   --music NAME        Sets story.music.
   --out FILE          render only: output MP4. Default: ./my-ai-wrapped.mp4
   --fps N             render only: frames per second, 1-60. Default: 30
+  --song vocals       render only: add a sung theme song (sends only the lyrics to the capped song
+                      proxy; ~2 min). Saved next to the MP4 and reused on re-renders. Default: none
 
 Options for demo:
   --persona NAME      Built-in persona: night-owl, early-bird, speedrunner or shipper. Default: night-owl
@@ -307,13 +309,45 @@ function parseFps(s) {
   return n;
 }
 
+// --song vocals: the theme song is saved next to the MP4 (NAME.song.mp3 + NAME.song.json) and reused
+// on later renders while the stats, lyrics and mood are unchanged, so fixing a caption costs nothing.
+async function songCache(out, payload) {
+  const base = out.replace(/\.mp4$/i, '');
+  const { createHash } = await import('node:crypto');
+  const st = payload.story || {};
+  const key = createHash('sha256').update(JSON.stringify([payload.stats, st.lyrics ?? null, st.songMood ?? null, st.look ?? null, st.remix ?? 0])).digest('hex').slice(0, 16);
+  const mp3 = `${base}.song.mp3`, meta = `${base}.song.json`;
+  return {
+    async load() {
+      try {
+        const m = JSON.parse(await readFile(meta, 'utf8'));
+        if (m.key !== key) return null;
+        return { bytes: await readFile(mp3), align: m.align ?? null, words: m.words ?? null };
+      } catch { return null; }
+    },
+    async save(song) {
+      await writeFile(mp3, song.bytes);
+      await writeFile(meta, JSON.stringify({ key, align: song.align ?? null, words: song.words ?? null, made: new Date().toISOString() }) + '\n');
+    },
+    mp3,
+  };
+}
+
 async function runRender(flags) {
   const payload = await loadPayload(flags);
   const out = path.resolve(flags.out ?? 'my-ai-wrapped.mp4');
   const fps = parseFps(flags.fps);
-  const r = await renderMp4({ payload, out, fps });
+  const mode = flags.song ?? 'none';
+  if (!['vocals', 'none'].includes(mode)) throw new Error('--song must be "vocals" or "none"');
+  let song = null, cache = null;
+  if (mode === 'vocals') {
+    cache = await songCache(out, payload);
+    song = (await cache.load()) ?? { make: true };
+  }
+  const r = await renderMp4({ payload, out, fps, song, onSong: cache ? (s) => cache.save(s) : null });
   process.stderr.write(
-    `your-ai-wrapped: wrote ${out} (${(r.bytes / 1e6).toFixed(1)} MB) in ${r.seconds.toFixed(0)} s using ${r.browser}\n`,
+    `your-ai-wrapped: wrote ${out} (${(r.bytes / 1e6).toFixed(1)} MB) in ${r.seconds.toFixed(0)} s using ${r.browser}` +
+      (mode === 'vocals' ? `, with ${r.song ? 'a new' : 'your saved'} theme song (${path.basename(cache.mp3)})` : '') + '\n',
   );
   return 0;
 }
@@ -408,7 +442,7 @@ async function runCheck(flags) {
         const own = story.lyrics && checkLyrics(story.lyrics).ok;
         const shape = parseSections(own ? story.lyrics : templateLyrics(built)).map((x) => `${x.tag} ${x.lines.length}`).join(', ');
         const base = timeline(built);
-        process.stdout.write(`theme song (only if the user clicks it): ${own ? 'your lyrics' : story.lyrics ? 'template, yours were rejected' : 'template lyrics'} (${shape}); the video wants about ${sungTarget(base.starts, base.slides).toFixed(0)} s of singing and re-times itself to the song.\n`);
+        process.stdout.write(`theme song (with render --song vocals, or the player's button): ${own ? 'your lyrics' : story.lyrics ? 'template, yours were rejected' : 'template lyrics'} (${shape}); the video wants about ${sungTarget(base.starts, base.slides).toFixed(0)} s of singing and re-times itself to the song.\n`);
       }
     } catch (e) { problems.push(`story could not be built from these stats: ${errorMessage(e)}`); }
   }
