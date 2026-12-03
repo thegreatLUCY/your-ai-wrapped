@@ -15,6 +15,8 @@ import { renderMp4 } from './render.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = path.resolve(here, '..');
+// Show the command the user actually ran: npx from the npm package, node from a clone.
+const BIN = /node_modules|[\\/]_npx[\\/]/.test(PACKAGE_ROOT) ? 'npx your-ai-wrapped' : 'node collector/cli.mjs';
 const ADAPTER_IDS = ['claude-code', 'codex', 'opencode'];
 const KNOWN_NAMES = { 'claude-code': 'Claude Code', codex: 'Codex', opencode: 'OpenCode' };
 const VALUE_FLAGS = new Set([
@@ -25,17 +27,17 @@ const VALUE_FLAGS = new Set([
 const USAGE = `your-ai-wrapped: build a stats.json recap from local AI-agent logs
 
 Usage:
-  node collector/cli.mjs detect
+  ${BIN} detect
       List supported agents and whether their logs were found (JSON on stdout).
-  node collector/cli.mjs collect [options]
+  ${BIN} collect [options]
       Read the logs and write the aggregated stats.json. This is the default command.
-  node collector/cli.mjs open [options]
+  ${BIN} open [options]
       Serve the recap on 127.0.0.1, open it in your browser, and keep serving until Ctrl+C.
-  node collector/cli.mjs render [options]
+  ${BIN} render [options]
       Render the recap to an MP4 (1080x1920, H.264 + AAC) with a headless Chromium-based browser.
-  node collector/cli.mjs check --story story.json [--data stats.json]
+  ${BIN} check --story story.json [--data stats.json]
       Check captions and theme-song lyrics before opening. Prints each problem; exit 1 if any.
-  node collector/cli.mjs demo [--persona night-owl] [--render FILE.mp4]
+  ${BIN} demo [--persona night-owl] [--render FILE.mp4]
       Open, or render, a built-in demo recap. Personas: night-owl, early-bird, speedrunner, shipper.
 
 Options for collect:
@@ -84,6 +86,8 @@ function parseArgs(argv) {
       args.flags[key] = value;
       continue;
     }
+    // `demo night-owl` is a natural way to write it: take the word as the persona
+    if (args.command === 'demo' && !args.flags.persona) { args.flags.persona = a; continue; }
     if (args.command) throw new Error(`Unexpected argument "${a}"`);
     args.command = a;
   }
@@ -437,7 +441,7 @@ async function main(argv) {
     }
     if (cmd === 'open') return await runOpen(args.flags);
     if (cmd === 'render') return await runRender(args.flags);
-    if (cmd === 'demo') return await runDemo(args.flags);
+    if (cmd === 'demo') { if (args.flags.out && !args.flags.render) args.flags.render = args.flags.out; return await runDemo(args.flags); }
     if (cmd === 'check') return await runCheck(args.flags);
   } catch (e) {
     process.stderr.write(`error: ${errorMessage(e)}\n`);

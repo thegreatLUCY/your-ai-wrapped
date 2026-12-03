@@ -142,6 +142,7 @@ requestAnimationFrame((n) => { last = n; tick(n); });
 
 function onEnd() { ended = true; document.body.classList.add('ended'); }
 async function play(from = t) {
+  const so = document.getElementById('start'); if (so) { so.style.opacity = 0; setTimeout(() => so.remove(), 500); } // any start (incl. after a new song) clears the overlay
   t = from; ended = false; document.body.classList.remove('ended');
   try { await loadSound(); audio.play(t, R.total, R.cues()); } catch (e) { console.warn('audio', e); }
   playing = true;
@@ -208,12 +209,12 @@ $('export').onclick = async () => {
 
 // ---------- optional extras (theme song / aura) ----------
 if (!payload.stats.demo || qs.has('extras')) proxyStatus().then((st) => { if (st.open) $('extras').style.display = 'flex'; });
-async function extra(btn, label, fn) {
-  btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = `${label}… <span>~30 s</span>`;
+async function extra(btn, label, wait, fn) {
+  btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = `${label}… <span>${wait}</span>`;
   try { await fn(); btn.innerHTML = `✓ ${label}`; } catch (e) { btn.innerHTML = old; btn.disabled = false; $('status').textContent = e.message; }
 }
-$('song').onclick = () => extra($('song'), 'Writing your theme song', async () => { songMood = story.songMood || SONG_MOOD[story.look]; pace = null; build(); const song = await requestSong(story); themeUrl = song.url; themeAlign = song.align; build(); audio.stop(); await loadSound(); play(0); });
-$('aura').onclick = () => extra($('aura'), 'Painting your aura', async () => { aura = await requestAura(story); story.aura = aura; const k = R.slides.findIndex((x) => x.id === 'personality'); play(R.starts[k]); });
+$('song').onclick = () => extra($('song'), 'Writing your theme song', '~2 min', async () => { songMood = story.songMood || SONG_MOOD[story.look]; pace = null; build(); const song = await requestSong(story); themeUrl = song.url; themeAlign = song.align; build(); audio.stop(); await loadSound(); play(0); });
+$('aura').onclick = () => extra($('aura'), 'Painting your aura', '~20 s', async () => { aura = await requestAura(story); story.aura = aura; const k = R.slides.findIndex((x) => x.id === 'personality'); play(R.starts[k]); });
 
 // hooks for automated rendering
 window.__wrapped = { get story() { return story; }, get renderer() { return R; }, seek: (x) => { t = x; draw(); }, exportMp4: async (o = {}) => { await loadSound(); return exportMp4({ renderer: R, audio, canvas, fps: 30, ...o }); }, audio };

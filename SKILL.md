@@ -15,8 +15,9 @@ logs or stats anywhere, and never invent a number: every number on screen must c
 Needs Node.js >= 22.15 (`node -v`). If it is missing or older, tell the user to install the
 current LTS from nodejs.org and stop.
 
-Use the published CLI (`npx -y your-ai-wrapped <command>`). If you are inside a clone of this
-repo, `node collector/cli.mjs <command>` is the same thing. Below, `wrapped` means either.
+Run every command as `npx -y your-ai-wrapped <command>` (no install needed). If you are inside a
+clone of this repo, `node collector/cli.mjs <command>` is the same thing. There is no `wrapped`
+binary: below, `wrapped <command>` is shorthand for `npx -y your-ai-wrapped <command>`.
 
 ## 1. Look before you ask
 
@@ -167,4 +168,5 @@ Then tell the user where the file is and suggest:
 - Never read the user's prompts into your reply beyond the single words already in `stats.json`.
 - Never send `stats.json`, logs, or captions to any web service. The only optional network call is
   the theme song / aura button in the player, which the user clicks themselves.
-- Delete nothing. Write only `stats.json` / `story.json` / the MP4 in the current folder.
+- Delete nothing. Write only `stats.json` / `story.json` / the MP4 in the current folder (your own
+  log files of command output are fine).
