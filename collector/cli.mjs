@@ -315,7 +315,10 @@ async function songCache(out, payload) {
   const base = out.replace(/\.mp4$/i, '');
   const { createHash } = await import('node:crypto');
   const st = payload.story || {};
-  const key = createHash('sha256').update(JSON.stringify([payload.stats, st.lyrics ?? null, st.songMood ?? null, st.look ?? null, st.remix ?? 0])).digest('hex').slice(0, 16);
+  // Written lyrics fully decide the song (with the mood), so caption or stats fixes reuse it. Template
+  // lyrics are built from the stats, so then the stats are part of the key too.
+  const basis = st.lyrics ? [st.lyrics, st.songMood ?? null] : [payload.stats, st.songMood ?? null, st.look ?? null, st.remix ?? 0];
+  const key = createHash('sha256').update(JSON.stringify(basis)).digest('hex').slice(0, 16);
   const mp3 = `${base}.song.mp3`, meta = `${base}.song.json`;
   return {
     async load() {
