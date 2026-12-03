@@ -143,12 +143,17 @@ export function drawGlyphs(ctx, text, { x, y, size, t, family, weight, style = '
 
 // Odometer: each digit column rolls through extra turns and lands on a spring,
 // with a velocity-based motion trail.
-export function drawOdometer(ctx, value, { x, y, size, t, family, weight, color, align = 'center', out = 0, glow = null }) {
+export function drawOdometer(ctx, value, { x, y, size, t, family, weight, color, align = 'center', out = 0, glow = null, maxW = 880 }) {
   const str = typeof value === 'string' ? value : value.toLocaleString('en-US');
-  font(ctx, size, family, weight);
-  const digitW = ctx.measureText('0').width;
-  const widths = [...str].map((c) => (/\d/.test(c) ? digitW : ctx.measureText(c).width * 0.9));
-  const total = widths.reduce((a, b) => a + b, 0);
+  const measure = () => {
+    font(ctx, size, family, weight);
+    const dw = ctx.measureText('0').width;
+    return [dw, [...str].map((c) => (/\d/.test(c) ? dw : ctx.measureText(c).width * 0.9))];
+  };
+  let [digitW, widths] = measure();
+  let total = widths.reduce((a, b) => a + b, 0);
+  // Long values (e.g. "145h 05m") shrink to fit the slide instead of running off the edge.
+  if (total > maxW) { size *= maxW / total; [digitW, widths] = measure(); total = widths.reduce((a, b) => a + b, 0); }
   let cx = align === 'center' ? x - total / 2 : x;
   const cell = size * 1.02;
   const nDigits = str.replace(/\D/g, '').length;

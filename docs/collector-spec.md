@@ -108,7 +108,7 @@ Rules for every adapter:
   "daily": [ { "date": "YYYY-MM-DD", "prompts": 0 } ],   // every day in range, zeros included
   "busiestDay": { "date": "YYYY-MM-DD", "weekday": "Tuesday", "prompts": 0, "sessions": 0, "holiday": null },
   "latestPrompt": { "time": "03:42", "date": "YYYY-MM-DD" },     // latest local clock time between 00:00-05:59, else latest overall
-  "longestSession": { "minutes": 0, "prompts": 0, "date": "YYYY-MM-DD" },
+  "longestSession": { "minutes": 0, "prompts": 0, "date": "YYYY-MM-DD" }, // longest unbroken stretch: no gap > 15 min
   "streak": { "days": 0 },          // longest run of consecutive active days
   "tools": [ { "name": "Edit", "count": 0 } ],            // top 8
   "files": [ { "name": "index.ts", "edits": 0 } ],        // top 8, basenames only

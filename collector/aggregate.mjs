@@ -140,6 +140,22 @@ function activeMs(timestamps) {
   return total;
 }
 
+// Longest unbroken stretch in one session: consecutive events never more than 15 min apart.
+// (A session resumed over days or weeks must not count as one marathon.)
+function longestRun(timestamps) {
+  if (!timestamps.length) return null;
+  const sorted = [...timestamps].sort((a, b) => a - b);
+  let best = { from: sorted[0], to: sorted[0] }, from = sorted[0];
+  for (let i = 1; i <= sorted.length; i++) {
+    if (i === sorted.length || sorted[i] - sorted[i - 1] > GAP) {
+      const to = sorted[i - 1];
+      if (to - from > best.to - best.from) best = { from, to };
+      if (i < sorted.length) from = sorted[i];
+    }
+  }
+  return { ms: best.to - best.from + MIN, from: best.from, to: best.to };
+}
+
 function countBy(items, keyFn) {
   const m = new Map();
   for (const it of items) {
@@ -233,7 +249,7 @@ export function aggregate(input = {}) {
       continue;
     }
     g.ts.push(e.ts);
-    if (e.kind === 'prompt') g.prompts++;
+    if (e.kind === 'prompt') { g.prompts++; (g.pts ??= []).push(e.ts); }
   }
   for (const g of groups.values()) {
     // A session that only has sub-agent events adds no human active time.
@@ -411,9 +427,13 @@ export function aggregate(input = {}) {
   let longest = null;
   for (const g of groups.values()) {
     if (!g.session) continue;
-    const minutes = Math.round(g.ms / MIN);
-    if (!longest || minutes > longest.minutes || (minutes === longest.minutes && g.date < longest.date)) {
-      longest = { minutes, prompts: g.prompts, date: g.date };
+    const run = longestRun(g.ts);
+    if (!run) continue;
+    const minutes = Math.round(run.ms / MIN);
+    const date = localDate(run.from);
+    if (!longest || minutes > longest.minutes || (minutes === longest.minutes && date < longest.date)) {
+      const prompts = (g.pts ?? []).filter((t) => t >= run.from && t <= run.to).length;
+      longest = { minutes, prompts, date };
     }
   }
   const longestSession = longest ?? { minutes: 0, prompts: 0, date: null };

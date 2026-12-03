@@ -349,11 +349,16 @@ function statNumbers(stats) {
   const out = [];
   const walk = (v) => { if (typeof v === 'number' && Number.isFinite(v)) out.push(v); else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x); };
   walk({ ...stats, _story: undefined, meta: undefined });
+  // durations shown as "9h 13m" / "about 145 hours"
+  for (const m of [stats.longestSession?.minutes, (stats.totals?.activeHours ?? 0) * 60]) {
+    if (Number.isFinite(m) && m > 0) out.push(Math.floor(m / 60), Math.round(m / 60), Math.round(m % 60));
+  }
   return out;
 }
 // "12,480" -> 12480, "23.1B" -> 2.31e10, "41%" -> 41, "$4,183" -> 4183
 function captionNumbers(text) {
   const out = [];
+  text = text.replace(/(\d+)\s*h\s*(\d+)\s*m\b/gi, '$1 $2'); // "6h 45m" is a duration, not 45 million
   for (const m of text.matchAll(/\$?(\d[\d,]*(?:\.\d+)?)\s*([kKmMbB](?![a-z]))?/g)) {
     let n = Number(m[1].replace(/,/g, '')); const u = (m[2] || '').toLowerCase();
     n *= u === 'k' ? 1e3 : u === 'm' ? 1e6 : u === 'b' ? 1e9 : 1;

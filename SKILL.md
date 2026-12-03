@@ -64,7 +64,7 @@ only go back as far as each tool keeps them (Claude Code keeps 30 days by defaul
 | `hours[0..23]`, `weekdays[0..6]` | prompts per hour of day / weekday (0 = Monday) |
 | `busiestDay` | `{date, weekday, prompts, sessions, holiday}` |
 | `latestPrompt` | `{time: "03:12", date}`: a clock time, not a count |
-| `longestSession` | `{minutes, prompts, date}`: minutes, convert for captions (553 -> "9h 13m") |
+| `longestSession` | `{minutes, prompts, date}`: longest unbroken stretch (no break over 15 min), in minutes; convert for captions (553 -> "9h 13m") |
 | `streak.days` | longest run of consecutive active days |
 | `projects`, `files`, `tools` | top lists: `{name, sessions, prompts}`, `{name, edits}`, `{name, count}` |
 | `words`, `typos` | `{word, count}`, `{typo, fix, count}` |
