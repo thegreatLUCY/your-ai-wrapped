@@ -246,9 +246,13 @@ async function readJson(file, label) {
     throw err;
   }
   try {
-    return JSON.parse(text);
-  } catch {
-    throw new Error(`${label} is not valid JSON: ${file}`);
+    return JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch (err) {
+    // point at the line, since these files are often edited by hand (a trailing comma, a missing quote)
+    const pos = Number(/position (\d+)/.exec(err.message)?.[1]);
+    const line = Number(/line (\d+)/.exec(err.message)?.[1]) || (Number.isFinite(pos) ? text.slice(0, pos).split('\n').length : null);
+    const hint = line ? ` (near line ${line}: ${JSON.stringify(text.split('\n')[line - 1]?.trim().slice(0, 80))})` : '';
+    throw new Error(`${label} is not valid JSON: ${file}${hint}. Common causes: a trailing comma, a missing comma or quote, or curly quotes.`);
   }
 }
 
@@ -311,24 +315,42 @@ function parseFps(s) {
 
 // --song vocals: the theme song is saved next to the MP4 (NAME.song.mp3 + NAME.song.json) and reused
 // on later renders while the stats, lyrics and mood are unchanged, so fixing a caption costs nothing.
-async function songCache(out, payload) {
+async function songCache(out, payload, dirs = []) {
   const base = out.replace(/\.mp4$/i, '');
   const { createHash } = await import('node:crypto');
-  const st = payload.story || {};
+  const { cleanOpts } = await import('../player/js/story.js');
+  const st = cleanOpts(payload.story); // same view of the story as the player, so "Night Drive" == "night-drive"
   // Written lyrics fully decide the song (with the mood), so caption or stats fixes reuse it. Template
   // lyrics are built from the stats, so then the stats are part of the key too.
-  const basis = st.lyrics ? [st.lyrics, st.songMood ?? null] : [payload.stats, st.songMood ?? null, st.look ?? null, st.remix ?? 0];
+  const mood = st.songMood ?? `look:${st.look ?? ''}:${st.remix ?? 0}`; // no mood set: the look picks it
+  const basis = st.lyrics ? [st.lyrics, mood] : [payload.stats, mood];
   const key = createHash('sha256').update(JSON.stringify(basis)).digest('hex').slice(0, 16);
   const mp3 = `${base}.song.mp3`, meta = `${base}.song.json`;
   return {
     async load() {
-      try {
-        const m = JSON.parse(await readFile(meta, 'utf8'));
-        if (m.key !== key) return null;
-        return { bytes: await readFile(mp3), align: m.align ?? null, words: m.words ?? null };
-      } catch { return null; }
+      // this output's own saved song first, then any saved song in the folder with the same lyrics
+      // (so rendering a change to a new file name, e.g. my-ai-wrapped-v2.mp4, still reuses it)
+      const { readdir } = await import('node:fs/promises');
+      // (also next to story.json and in the current folder, for a video written somewhere else, e.g. the Desktop)
+      let others = [];
+      for (const dir of new Set([path.dirname(meta), ...dirs])) {
+        try { others.push(...(await readdir(dir)).filter((f) => f.endsWith('.song.json')).map((f) => path.join(dir, f))); } catch {}
+      }
+      for (const m0 of [meta, ...others.filter((f) => f !== meta)]) {
+        try {
+          const m = JSON.parse(await readFile(m0, 'utf8'));
+          if (m.key !== key) continue;
+          const file = m0.replace(/\.song\.json$/, '.song.mp3');
+          const bytes = await readFile(file);
+          if (bytes.length < 10000) continue; // a broken or empty file: don't reuse it
+          this.used = file;
+          return { bytes, align: m.align ?? null, words: m.words ?? null };
+        } catch {}
+      }
+      return null;
     },
     async save(song) {
+      this.used = mp3;
       await writeFile(mp3, song.bytes);
       await writeFile(meta, JSON.stringify({ key, align: song.align ?? null, words: song.words ?? null, made: new Date().toISOString() }) + '\n');
     },
@@ -344,13 +366,19 @@ async function runRender(flags) {
   if (!['vocals', 'none'].includes(mode)) throw new Error('--song must be "vocals" or "none"');
   let song = null, cache = null;
   if (mode === 'vocals') {
-    cache = await songCache(out, payload);
+    cache = await songCache(out, payload, [process.cwd(), flags.story ? path.dirname(path.resolve(flags.story)) : null].filter(Boolean));
     song = (await cache.load()) ?? { make: true };
   }
-  const r = await renderMp4({ payload, out, fps, song, onSong: cache ? (s) => cache.save(s) : null });
+  let r;
+  try {
+    r = await renderMp4({ payload, out, fps, song, onSong: cache ? (s) => cache.save(s) : null });
+  } catch (e) {
+    if (song?.bytes) throw new Error(`the saved theme song (${path.basename(cache.used)}) could not be used: ${errorMessage(e)}. Move or delete that .song.mp3 and its .song.json to make a new song, or render without --song for the instrumental.`);
+    throw e;
+  }
   process.stderr.write(
     `your-ai-wrapped: wrote ${out} (${(r.bytes / 1e6).toFixed(1)} MB) in ${r.seconds.toFixed(0)} s using ${r.browser}` +
-      (mode === 'vocals' ? `, with ${r.song ? 'a new' : 'your saved'} theme song (${path.basename(cache.mp3)})` : '') + '\n',
+      (mode === 'vocals' ? `, with ${r.song ? 'a new' : 'your saved'} theme song (${path.basename(cache.used || cache.mp3)})` : '') + '\n',
   );
   return 0;
 }
@@ -410,16 +438,35 @@ async function runCheck(flags) {
   const story = await readJson(path.resolve(flags.story), 'story file');
   const { checkLyrics, templateLyrics } = await import('../player/js/lyrics.js');
   const problems = [], notes = [];
-  const oneOf = (key, ids) => { if (story[key] !== undefined && !ids.includes(story[key])) problems.push(`${key} must be one of: ${ids.join(', ')}`); };
+  const { normId } = await import('../player/js/story.js');
+  if (!story || typeof story !== 'object' || Array.isArray(story)) throw new Error('story file must be a JSON object like {"tone": "roast", "captions": {...}}');
+  const KNOWN = ['tone', 'captions', 'look', 'music', 'personality', 'songMood', 'lyrics', 'hide', 'remix', 'theme', 'themeAlign'];
+  for (const k of Object.keys(story)) if (!KNOWN.includes(k)) problems.push(`unknown key "${k}" is ignored (known keys: ${KNOWN.join(', ')})`);
+  const oneOf = (key, ids) => { if (story[key] != null && !ids.includes(normId(story[key]))) problems.push(`${key}: "${story[key]}" is not one of: ${ids.join(', ')} (it would be ignored)`); };
+  if (story.hide != null) {
+    const list = typeof story.hide === 'string' ? story.hide.split(',') : story.hide;
+    if (!Array.isArray(list)) problems.push('hide: must be a list of slide ids, e.g. ["typos", "pushback"]');
+    else for (const raw of list) {
+      const id = normId(raw);
+      if (['intro', 'prompts', 'teaser', 'personality', 'summary'].includes(id)) problems.push(`hide: "${raw}" can't be hidden (it carries the story and the song timing)`);
+      else if (!SLIDE_IDS.includes(id)) problems.push(`hide: unknown slide id "${raw}" (use: ${SLIDE_IDS.filter((x) => !['intro', 'prompts', 'teaser'].includes(x)).join(', ')})`);
+    }
+  }
+  if (story.remix != null && !Number.isFinite(Number(story.remix))) problems.push('remix: must be a number (0, 1, 2...)');
   oneOf('tone', TONES); oneOf('look', LOOK_IDS); oneOf('music', MUSIC_IDS); oneOf('personality', PERSONALITY_IDS); oneOf('songMood', MOODS);
-  for (const [k, v] of Object.entries(story.captions || {})) {
-    if (!SLIDE_IDS.includes(k)) problems.push(`captions.${k}: unknown slide id (use: ${SLIDE_IDS.join(', ')})`);
-    const text = String(v).replace(/\*/g, '');
+  if (story.captions != null && (typeof story.captions !== 'object' || Array.isArray(story.captions))) problems.push('captions: must be an object like {"hours": "..."}');
+  for (const [k, v] of Object.entries(story.captions && typeof story.captions === 'object' && !Array.isArray(story.captions) ? story.captions : {})) {
+    if (!SLIDE_IDS.includes(normId(k))) problems.push(`captions.${k}: unknown slide id (use: ${SLIDE_IDS.join(', ')})`);
+    if (v != null && typeof v !== 'string' && typeof v !== 'number') { problems.push(`captions.${k}: must be text`); continue; }
+    const text = String(v ?? '').replace(/\*/g, '');
+    if (!text.trim()) notes.push(`captions.${k}: empty, so the built-in caption is used`);
     if (text.length > 100) problems.push(`captions.${k}: ${text.length} chars (keep it under ~90)`);
+    if (/\n/.test(text)) problems.push(`captions.${k}: one line only (no line breaks)`);
     if (/https?:|www\.|[\\/]\w+\/|@\w/.test(text)) problems.push(`captions.${k}: no links, paths or handles`);
     if ((String(v).match(/\*/g) || []).length % 2) problems.push(`captions.${k}: unmatched *highlight*`);
   }
-  if (story.lyrics) for (const p of checkLyrics(story.lyrics).problems) problems.push(`lyrics: ${p}`);
+  if (story.lyrics != null && typeof story.lyrics !== 'string') problems.push('lyrics: must be text');
+  else if (story.lyrics) for (const p of checkLyrics(story.lyrics).problems) problems.push(`lyrics: ${p}`);
 
   let stats = null;
   const dataPath = path.resolve(flags.data ?? 'stats.json');

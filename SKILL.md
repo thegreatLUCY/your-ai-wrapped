@@ -170,6 +170,35 @@ Fix every problem; for each `note`, confirm the number really is maths on a stat
 Then tell the user where the file is and suggest:
 "Post it with #YourAIWrapped. People will ask how - the link is on the last frame."
 
+## 6. Changes after the first video
+
+When the user wants something different, change only what they asked for and re-run only what that
+needs. Work in the same folder and re-use the same `render` command. **Never re-run `collect`** unless
+the change is about what gets collected. A re-render takes ~30 s and reuses the saved theme song
+(`*.song.mp3`) whenever the lyrics are unchanged, even if you render to a new file name.
+
+| They ask for | Do this | Time | New song? |
+|---|---|---|---|
+| Reword or fix a caption | edit `captions.<id>` in story.json | ~30 s | no |
+| Drop a slide ("no typos slide") | add `"hide": ["typos"]` to story.json. Any slide except intro, prompts, teaser, personality, summary. Hiding `project` or `words` also swaps that cell on the summary card | ~30 s | no |
+| Hide a project or word that shows | `collect` again with `--exclude "<name>"`, then render | ~2 min | no, unless the lyrics mention it (then fix the line: new song) |
+| Show a held-back word (from `review`) | `collect` again with `--allow word` | ~2 min | no |
+| Different colours / style | `"look": "paper" \| "midnight" \| "riso"` | ~30 s | no, if `songMood` is set; without it the look picks the song style, so set `songMood` to keep their song |
+| Different instrumental music | `"music": "<id>"` (see `check` for ids) | ~30 s | n/a |
+| Different tone | rewrite the captions in the new tone and set `"tone"` | ~30 s | no |
+| Different personality | `"personality": "<id>"` (only if the data supports it). If the lyrics name the old one, update that line | ~30 s | only if lyrics change |
+| Change the lyrics or song style | edit `lyrics` / `songMood` | ~2.5 min | **yes** |
+| Vocals -> instrumental | render without `--song` | ~30 s | n/a |
+| Instrumental -> vocals | write `lyrics`, render with `--song vocals` | ~2.5 min | **yes** |
+
+After every change run `wrapped check --story story.json --data stats.json`, then render. `check`
+points at the line of a broken story.json (a trailing comma, curly quotes) and names misspelt keys
+or ids; fix what it reports. If the user edited story.json themselves, run `check` before rendering.
+The player never breaks on a bad value (an unknown look or music falls back to the default), but a
+value it ignores is a change the user won't see, so don't skip `check`.
+Each person gets about two free songs from the song service. Before making a new song, tell the user
+it uses one of them; if the service refuses ("limit" or "paused"), offer the instrumental version.
+
 ## Privacy promises (keep them)
 
 - Never read the user's prompts into your reply beyond the single words already in `stats.json`.

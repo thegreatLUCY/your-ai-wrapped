@@ -174,6 +174,9 @@ export async function renderMp4({ payload, out, fps = 30, song = null, onSong = 
           browser.child.once('exit', () => { clearTimeout(t); r(); });
         });
       }
+      // Chrome's helper processes (audio, GPU) can hold the stderr pipe open for a while after the
+      // browser itself exits, which kept the command waiting ~20 s after the video was written.
+      try { browser?.child.stderr?.destroy(); browser?.child.unref(); } catch {}
       await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
       await server.close();
     })();

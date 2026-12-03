@@ -64,7 +64,7 @@ export function layout(ctx, words, maxW, size, lineH, fam) {
 // Parse "You and your *agents* had" -> words with em flags.
 export function words(str) {
   let on = false;
-  return str.split(' ').map((t) => {
+  return String(str).split(/\s+/).filter(Boolean).map((t) => { // any whitespace, incl. line breaks
     const starts = t.startsWith('*');
     if (starts) on = true;
     const w = { text: t.replace(/\*/g, ''), em: on };

@@ -1,6 +1,6 @@
 {
   "name": "your-ai-wrapped",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "A Spotify-Wrapped-style recap of your AI coding agent year (Claude Code, Codex, OpenCode). Runs 100% locally.",
   "type": "module",
   "bin": {

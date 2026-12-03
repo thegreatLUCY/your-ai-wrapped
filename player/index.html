@@ -64,7 +64,7 @@
 
 <script type="module">
 import { loadFonts } from './js/looks.js';
-import { buildStory } from './js/story.js';
+import { buildStory, cleanOpts } from './js/story.js';
 import { createRenderer } from './js/renderer.js';
 import { createAudio } from './js/audio.js';
 import { exportMp4, exportSupport } from './js/export.js';
@@ -94,6 +94,7 @@ async function loadPayload() {
 
 await loadFonts(`${ASSETS}fonts/`);
 const payload = await loadPayload();
+payload.story = cleanOpts(payload.story); // forgiving: odd hand edits fall back to defaults
 const qs = new URLSearchParams(location.search);
 let remix = +(qs.get('remix') || payload.story?.remix || 0);
 let story, R;

@@ -2,6 +2,8 @@
 // which captions. Every caption is built from a real number in the stats.
 // An agent can override any caption via story.captions[slideId].
 
+export const KEEP_SLIDES = ['intro', 'prompts', 'teaser', 'personality', 'summary'];
+
 // ---------- seeded randomness ----------
 export function rng(seed) {
   let s = seed >>> 0 || 1;
@@ -72,6 +74,34 @@ export function choosePersonality(s, d, override) {
 export const LOOKS = ['paper', 'midnight', 'riso'];
 const LOOK_FOR = { 'night-owl': 'midnight', 'token-whale': 'midnight', marathoner: 'midnight', 'drill-sergeant': 'riso', speedrunner: 'riso', 'weekend-warrior': 'riso', delegator: 'riso' };
 const MUSIC_FOR = { paper: ['warm-house', 'melodic-house'], midnight: ['night-drive', 'melodic-house'], riso: ['cheeky-funk', 'glossy-pop'] };
+export const MUSIC_IDS = ['warm-house', 'glossy-pop', 'night-drive', 'cheeky-funk', 'melodic-house'];
+export const SONG_MOODS = ['warm-house', 'glossy-pop', 'night-drive', 'cheeky-funk', 'lofi-rap'];
+export const TONES = ['roast', 'wholesome', 'flex'];
+
+// story.json is hand-edited (by agents and by people), so take it as forgiving input: "Paper" or
+// "night drive" are fine, an unknown value falls back to the default instead of breaking the video,
+// numbers are fine as captions, blank captions mean "use the built-in one", and hide may be a string.
+export const normId = (v) => (typeof v === 'string' ? v.trim().toLowerCase().replace(/[\s_]+/g, '-') : v);
+export function cleanOpts(o) {
+  o = o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+  const one = (v, ids) => { v = normId(v); return ids.includes(v) ? v : undefined; };
+  const captions = {};
+  if (o.captions && typeof o.captions === 'object' && !Array.isArray(o.captions)) {
+    for (const [k, v] of Object.entries(o.captions)) {
+      const t = typeof v === 'number' && Number.isFinite(v) ? String(v) : typeof v === 'string' ? v.trim() : '';
+      if (t) captions[normId(k)] = t;
+    }
+  }
+  let hide = typeof o.hide === 'string' ? o.hide.split(',') : o.hide;
+  hide = Array.isArray(hide) ? hide.map(normId).filter((x) => typeof x === 'string' && x && !KEEP_SLIDES.includes(x)) : [];
+  return {
+    ...o,
+    tone: one(o.tone, TONES), look: one(o.look, LOOKS), music: one(o.music, MUSIC_IDS), songMood: one(o.songMood, SONG_MOODS),
+    personality: one(o.personality, PERSONALITIES.map((p) => p.id)),
+    captions, hide, remix: Math.max(0, Math.floor(Number(o.remix) || 0)) % 999,
+    lyrics: typeof o.lyrics === 'string' && o.lyrics.trim() ? o.lyrics : undefined,
+  };
+}
 
 // ---------- captions (tone: roast | wholesome | flex) ----------
 // Each entry: (s, d) => string | null. *stars* mark the highlighted words.
@@ -175,6 +205,7 @@ function caption(id, s, d, tone, r, overrides) {
 
 // ---------- the story ----------
 export function buildStory(stats, opts = {}) {
+  opts = cleanOpts(opts);
   const s = stats, d = derive(s);
   const remix = opts.remix || 0;
   const seed = hashStr(`${s.totals.prompts}|${s.range.start}|${s.totals.sessions}|${remix}`);
@@ -190,7 +221,9 @@ export function buildStory(stats, opts = {}) {
   const has = (x) => x !== undefined && x !== null && x !== 0;
   const cap = (id) => caption(id, s, d, tone, r, ov);
   const slides = [];
-  const add = (id, dur, data = {}) => slides.push({ id, dur, caption: data.caption ?? cap(id), ...data });
+  // story.hide: slides the user asked to drop. The five that carry the story and the song timing stay.
+  const hide = new Set(opts.hide);
+  const add = (id, dur, data = {}) => { if (!hide.has(id)) slides.push({ id, dur, caption: data.caption ?? cap(id), ...data }); };
 
   add('intro', 4.2, { year: (s.range.end || '').slice(0, 4) });
   add('range', 3.8);
@@ -209,8 +242,9 @@ export function buildStory(stats, opts = {}) {
   if (s.typos?.length) add('typos', 4.4);
   if (s.pushback?.total) add('pushback', 4.4, { polite: s.politeness?.please >= 20 ? cap('polite') : '' });
   add('teaser', 3.4);
-  add('personality', 6.0, { personality, earn: personality.earn(s, d), caption: personality.line });
+  let earn = ''; try { earn = personality.earn(s, d); } catch {}
+  add('personality', 6.0, { personality, earn, caption: personality.line });
   add('summary', 7.0, { personality });
 
-  return { stats: s, derived: d, tone, look, music, personality, slides, seed, remix };
+  return { stats: s, derived: d, tone, look, music, personality, slides, seed, remix, hide: [...hide] };
 }

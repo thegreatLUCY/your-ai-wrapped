@@ -30,7 +30,10 @@ export function kit(ctx, L, accent, slideIndex) {
     const fam = { ...L.display, em: { ...L.em, color: emAccent || (L.glow && !L.riso) ? accent : null } };
     const lh = L.glow ? 1.2 : 1.06;
     const hl = L.riso ? tint(accent, 0.5) : accent; // midnight underlines sit below the baseline: give them room
-    const lines = layout(ctx, words(str), maxW, size, size * lh, fam);
+    // over-long hand-written lines shrink to fit (at most 4 lines) instead of running off the frame
+    let lines = layout(ctx, words(str), maxW, size, size * lh, fam);
+    for (const min = size * 0.55; lines.length > 4 && size > min;) { size = Math.max(min, size * 0.92); lines = layout(ctx, words(str), maxW, size, size * lh, fam); }
+    lines = lines.slice(0, 4);
     K.ink((color, dx, dy) => drawReveal(ctx, lines, { x: x + dx, y: y + dy, size, t, out, color, stagger, dur: 1.05, align, maxW,
       highlight: dx || !mark ? null : (hx, hy, w, s, k) => L.glow
         ? highlighter(ctx, hx, hy + s * 0.52, w, s * 0.16, ease.snap(seg(t, 0.75 + k * stagger, 0.55)), accent, 7 + k, 'screen')
@@ -40,7 +43,9 @@ export function kit(ctx, L, accent, slideIndex) {
   K.caption = (str, y, t, out, { size = 50, align = 'left' } = {}) => {
     if (!str) return;
     const fam = { ...L.body, em: { ...L.body, weight: L.body.weight + 160 } };
-    const lines = layout(ctx, words(str), W - 2 * M, size, size * 1.32, fam);
+    let lines = layout(ctx, words(str), W - 2 * M, size, size * 1.32, fam);
+    for (const min = size * 0.7; lines.length > 3 && size > min;) { size = Math.max(min, size * 0.92); lines = layout(ctx, words(str), W - 2 * M, size, size * 1.32, fam); }
+    lines = lines.slice(0, 3); // never past the bottom of the frame, however long the caption
     const glow = L.glow;
     drawReveal(ctx, lines, { x: M, y, size, t, out, color: L.sub, emColor: L.ink, stagger: 0.028, dur: 0.8, align, maxW: W - 2 * M,
       highlight: (hx, hy, w, s, k) => highlighter(ctx, hx, glow ? hy + s * 0.5 : hy + 6, w, glow ? s * 0.32 : s, ease.snap(seg(t, 0.5 + k * 0.028, 0.5)), L.riso ? tint(accent, 0.5) : accent, 31 + k, L.blend) });
@@ -362,7 +367,8 @@ export const SLIDES = {
     const cells = [
       ['Prompts', fmt(st.totals.prompts)], ['Hours', fmt(st.totals.activeHours)],
       ['Peak hour', hourLabel(story.derived.peak)], ['Tokens', compact(st.totals.tokens.total)],
-      ['Top project', st.projects?.[0]?.name || '-'], ['Word of the year', st.words?.[0]?.word || '-'],
+      story.hide?.includes('project') ? ['Longest streak', `${fmt(st.streak?.days || 0)} days`] : ['Top project', st.projects?.[0]?.name || '-'],
+      story.hide?.includes('words') ? ['Sessions', fmt(st.totals.sessions)] : ['Word of the year', st.words?.[0]?.word || '-'],
     ];
     cells.forEach(([k, v], i) => {
       const cx = M + (i % 2) * 450, cy = 560 + Math.floor(i / 2) * 250, p = ease.glide(seg(t, 0.4 + i * 0.08, 0.8)), q = ease.exit(clamp(out * 1.3));
