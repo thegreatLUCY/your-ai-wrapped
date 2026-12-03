@@ -5,7 +5,7 @@ import { songPlan } from './songplan.js';
 import { alignSong, sungTarget } from './align.js';
 import { timeline } from './timing.js';
 
-export const PROXY = window.__FAL_PROXY || 'https://your-ai-wrapped-fal.thegreatlucy.workers.dev';
+export const PROXY = window.__FAL_PROXY || 'https://your-ai-wrapped-fal.lucydm.workers.dev';
 
 export function makeLyrics(story) { return lyricsFor(story); }
 
