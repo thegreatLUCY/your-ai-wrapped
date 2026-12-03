@@ -8,7 +8,7 @@
 A cinematic, Spotify-Wrapped-style video made from your own Claude Code, Codex and OpenCode history.<br>
 Built on your machine. Nothing uploaded. Ready to post.
 
-[**▶ Watch the demos**](https://thegreatlucy.github.io/your-ai-wrapped/) &nbsp;·&nbsp; [**Try the live player**](https://thegreatlucy.github.io/your-ai-wrapped/player/?demo=night-owl) &nbsp;·&nbsp; [**Make yours**](#make-yours-in-one-line)
+[**▶ Watch the demos**](https://wrapped.thegreatlucy.com/) &nbsp;·&nbsp; [**Try the live player**](https://wrapped.thegreatlucy.com/player/?demo=night-owl) &nbsp;·&nbsp; [**Make yours**](#make-yours-in-one-line)
 
 <sub>Works with</sub><br>
 <img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-1b1915?style=flat-square"> <img alt="Codex" src="https://img.shields.io/badge/Codex-1b1915?style=flat-square"> <img alt="OpenCode" src="https://img.shields.io/badge/OpenCode-1b1915?style=flat-square"> <img alt="100% local" src="https://img.shields.io/badge/100%25-local-FF8A5C?style=flat-square"> <img alt="npm" src="https://img.shields.io/npm/v/your-ai-wrapped?style=flat-square&color=6E8BFF">
@@ -57,7 +57,7 @@ These are **made-up developers** with fake data. Yours will look different, beca
 
 | | | | |
 |:---:|:---:|:---:|:---:|
-| <a href="https://thegreatlucy.github.io/your-ai-wrapped/#night-owl"><img src="docs/media/night-owl.gif" width="200"></a> | <a href="https://thegreatlucy.github.io/your-ai-wrapped/#speedrunner"><img src="docs/media/speedrunner.gif" width="200"></a> | <a href="https://thegreatlucy.github.io/your-ai-wrapped/#early-bird"><img src="docs/media/early-bird.gif" width="200"></a> | <a href="https://thegreatlucy.github.io/your-ai-wrapped/#shipper"><img src="docs/media/shipper.gif" width="200"></a> |
+| <a href="https://wrapped.thegreatlucy.com/#night-owl"><img src="docs/media/night-owl.gif" width="200"></a> | <a href="https://wrapped.thegreatlucy.com/#speedrunner"><img src="docs/media/speedrunner.gif" width="200"></a> | <a href="https://wrapped.thegreatlucy.com/#early-bird"><img src="docs/media/early-bird.gif" width="200"></a> | <a href="https://wrapped.thegreatlucy.com/#shipper"><img src="docs/media/shipper.gif" width="200"></a> |
 | **The Night Owl**<br><sub>Midnight look · 🎤 theme song with vocals</sub> | **The Speedrunner**<br><sub>Riso look · 🎤 theme song with vocals</sub> | **The Diplomat**<br><sub>Paper look · instrumental</sub> | **The Shipper**<br><sub>Midnight look · instrumental</sub> |
 
 <sub>Click any one to watch it with sound. The vocal versions sing lyrics written from that person's real stats.</sub>

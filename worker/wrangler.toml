@@ -12,7 +12,7 @@ ENABLED = "true"
 BUDGET_USD = "50"
 PER_VISITOR_USD = "0.5"
 HOURLY_USD = "6"
-ALLOWED_ORIGINS = "https://thegreatlucy.github.io"
+ALLOWED_ORIGINS = "https://wrapped.thegreatlucy.com,https://thegreatlucy.github.io"
 
 [[durable_objects.bindings]]
 name = "BUDGET"
