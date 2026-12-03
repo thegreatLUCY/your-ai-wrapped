@@ -25,7 +25,7 @@ Paste this into **Claude Code, Codex, OpenCode, Cursor, Gemini CLI** or any codi
 Make my AI Wrapped using github.com/thegreatLUCY/your-ai-wrapped
 ```
 
-Your agent reads [`SKILL.md`](SKILL.md), asks you four quick questions (tone, which agents, anything to hide, video or browser), shows you the stats before using them, writes your captions, and hands you an MP4.
+Your agent reads [`SKILL.md`](SKILL.md), asks you five quick questions (tone, which agents, anything to hide, video or browser, theme song with vocals or instrumental), shows you the stats before using them, writes your captions, and hands you an MP4.
 
 <details>
 <summary><b>No agent? Use the terminal</b></summary>
